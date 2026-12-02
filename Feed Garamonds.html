@@ -189,7 +189,7 @@ function media(){
   const p=cur, el=document.getElementById("m-media");
   if(!p.slides.length){ el.innerHTML=`<span class="empty"><span class="p">Grafica non ancora caricata</span><span class="d">Aggiungila in “Proposte grafiche” su ClickUp</span></span>`; return; }
   const n=p.slides.length;
-  el.innerHTML=((p.vsrc&&slide===n-1)?`<video src="${p.vsrc}" poster="${p.slides[slide]}" controls autoplay playsinline preload="auto" onerror="this.outerHTML='<img src=&quot;${p.slides[slide]}&quot; alt=&quot;&quot;><span class=&quot;vidnote&quot;>Video non ancora caricato</span>'"></video>`:`<img src="${p.slides[slide]}" alt="Slide ${slide+1} di ${n}">`)+
+  el.innerHTML=((p.vsrc&&slide===n-1)?`<video src="${p.vsrc}" poster="${p.slides[slide]}" controls autoplay playsinline preload="auto" onerror="this.outerHTML='<img src=&quot;${p.slides[slide]}&quot; alt=&quot;&quot;><span class=&quot;vidnote&quot;>Video non ancora caricato</span>'"></video>`:`<img src="${p.slides[slide]}" alt="Slide ${slide+1} di ${n}"${p.video?' style="object-fit:contain;background:#000"':''}>`)+
     (n>1?`<button class="mbtn prev" type="button" aria-label="Slide precedente" ${slide===0?"hidden":""}>‹</button><button class="mbtn next" type="button" aria-label="Slide successiva" ${slide===n-1?"hidden":""}>›</button><div class="dots">${p.slides.map((_,k)=>`<i class="${k===slide?"on":""}"></i>`).join("")}</div>`:"")+
     (p.video&&!p.vsrc&&slide===n-1?`<span class="vidnote">Reel · fotogramma del video</span>`:"");
 }
